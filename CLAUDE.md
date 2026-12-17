@@ -191,3 +191,7 @@ Format prices with `formatPrice()` (store symbol + position). The DB's `format_m
     saved ones are deleted when the product no longer references them or is deleted.
   - Deleting a product is a hard delete; `order_items` keep their snapshot (FKs `on delete set null`).
   - Every admin mutation calls `revalidatePath("/", "layout")`; storefront pages are dynamic, so changes show at once.
+- **Phase 5, launch polish** (done): `metadataBase` from `NEXT_PUBLIC_SITE_URL` (`src/lib/site.ts`, falls back to the
+  Vercel URL, then localhost); dynamic OG/Twitter metadata on `/` and `/products/[slug]`; `icon.svg` + `apple-icon.png`;
+  `robots.ts`, `sitemap.ts`; `/admin` is noindex; loading skeletons (`Skeletons.tsx`), `not-found`, `error`, `global-error`
+  (`StatusPage.tsx`, strings in `t.states`).
