@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* RTL/LTR variants driven by <html dir> */
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
+
+/* ───────────── Brand tokens ───────────── */
+@theme {
+  --color-primary: #4d1932;
+  --color-primary-hover: #3a1125;
+  --color-gold: #c8a062;
+  --color-gold-soft: #e9d9bd;
+  --color-background: #faf8f5;
+  --color-surface: #ffffff;
+  --color-border: #efeae4;
+  --color-muted: #f3eee9;
+  --color-rose: #f5ecf0;
+  --color-ink: #1f181b;
+  --color-ink-soft: #6b5e63;
+
+  --radius-4xl: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(31 24 27 / 0.04), 0 8px 24px -12px rgb(77 25 50 / 0.12);
+}
+
+/* Locale-aware font families: font-display / font-sans pick the right face for html[lang] */
+@theme inline {
+  --font-display: var(--font-display-active);
+  --font-sans: var(--font-body-active);
+}
+
+:root,
+[lang="ar"] {
+  --font-display-active: var(--font-amiri), var(--font-cormorant), serif;
+  --font-body-active: var(--font-plex-arabic), var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Any [lang] scope (html or a nested element) switches families */
+[lang="en"] {
+  --font-display-active: var(--font-cormorant), var(--font-amiri), serif;
+  --font-body-active: var(--font-jakarta), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+    color: var(--color-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Tracked small caps used for English eyebrow labels */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}

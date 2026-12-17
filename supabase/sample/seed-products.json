@@ -1,0 +1,213 @@
+[
+  {
+    "slug": "linen-midi-dress", "kind": "dress", "category": "dresses",
+    "name_ar": "فستان كتان ميدي", "name_en": "Linen Midi Dress",
+    "subtitle_ar": "تشكيلة الربيع والصيف · قصّة محتشمة", "subtitle_en": "Spring/Summer collection · Modest cut",
+    "description_ar": "فستان كتان طبيعي بقصّة انسيابية مريحة وأكمام طويلة مع تفاصيل خياطة ناعمة. مثالي لإطلالة نهارية أنيقة أو تنسيقه مع بليزر للمناسبات.",
+    "description_en": "A natural linen dress with a relaxed, flowing cut, long sleeves and soft stitching details. Ideal for an elegant daytime look or layered with a blazer for occasions.",
+    "material_ar": "كتان طبيعي 100%", "material_en": "100% natural linen",
+    "fit_ar": "فضفاضة ومحتشمة", "fit_en": "Relaxed & modest",
+    "care_ar": "غسيل لطيف بماء بارد", "care_en": "Gentle cold wash",
+    "price": 1450, "compare_at_price": null, "badge": "new", "is_available": true, "track_inventory": true,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "key": "sage", "color_ar": "أخضر مريمي", "color_en": "Sage", "color_hex": "#A8A58A", "tint": null },
+      { "key": "sand", "color_ar": "بيج رملي", "color_en": "Sand", "color_hex": "#CDB89A", "tint": "#CDB89A" },
+      { "key": "rose", "color_ar": "وردي ترابي", "color_en": "Dusty Rose", "color_hex": "#C9A0A0", "tint": "#C29696" }
+    ],
+    "sold_out": ["rose:XL"]
+  },
+  {
+    "slug": "satin-evening-dress", "kind": "dress", "category": "dresses", "flip": true,
+    "name_ar": "فستان سهرة ساتان", "name_en": "Satin Evening Dress",
+    "subtitle_ar": "تشكيلة المساء · لمعة هادئة", "subtitle_en": "Evening edit · Soft sheen",
+    "description_ar": "فستان ساتان ناعم بلمعة هادئة وقصّة مستقيمة طويلة، يمنحك حضوراً راقياً في السهرات والمناسبات الخاصة.",
+    "description_en": "A soft satin dress with a quiet sheen and a long straight cut, giving you a refined presence at evenings and special occasions.",
+    "material_ar": "ساتان حريري", "material_en": "Silky satin",
+    "fit_ar": "مستقيمة طويلة", "fit_en": "Long & straight",
+    "care_ar": "تنظيف جاف", "care_en": "Dry clean",
+    "price": 2250, "compare_at_price": 2650, "badge": "sale", "is_available": true, "track_inventory": true,
+    "sizes": ["S", "M", "L"],
+    "colors": [
+      { "key": "burgundy", "color_ar": "عنابي", "color_en": "Burgundy", "color_hex": "#5A1E33", "tint": "#6A2438" },
+      { "key": "black", "color_ar": "أسود", "color_en": "Black", "color_hex": "#1E1B1C", "tint": "#2A2627" },
+      { "key": "emerald", "color_ar": "زمردي", "color_en": "Emerald", "color_hex": "#1F4A3D", "tint": "#25574A" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "everyday-modest-dress", "kind": "dress", "category": "dresses",
+    "name_ar": "فستان يومي محتشم", "name_en": "Everyday Modest Dress",
+    "subtitle_ar": "قطعة أساسية · قطن ناعم", "subtitle_en": "Wardrobe essential · Soft cotton",
+    "description_ar": "فستان قطني خفيف للاستخدام اليومي، بقصّة واسعة مريحة وأكمام طويلة تناسب العمل والمشاوير.",
+    "description_en": "A light cotton dress for everyday wear, with a roomy, comfortable cut and long sleeves for work and errands.",
+    "material_ar": "قطن مصري", "material_en": "Egyptian cotton",
+    "fit_ar": "واسعة ومريحة", "fit_en": "Roomy & comfortable",
+    "care_ar": "غسيل آلي 30°", "care_en": "Machine wash 30°",
+    "price": 1190, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": false,
+    "sizes": ["M", "L", "XL", "XXL"],
+    "colors": [
+      { "key": "navy", "color_ar": "كحلي", "color_en": "Navy", "color_hex": "#2B3550", "tint": "#323D5C" },
+      { "key": "olive", "color_ar": "زيتي", "color_en": "Olive", "color_hex": "#6B6B47", "tint": "#74744C" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "linen-shirt-dress", "kind": "dress", "category": "dresses", "flip": true,
+    "name_ar": "فستان قميص كتان", "name_en": "Linen Shirt Dress",
+    "subtitle_ar": "إطلالة صيفية · خفيف ومنعش", "subtitle_en": "Summer look · Light & airy",
+    "description_ar": "فستان بقصّة القميص من الكتان الخفيف، مع أزرار أمامية وحزام اختياري لتحديد الخصر.",
+    "description_en": "A lightweight linen shirt dress with front buttons and an optional belt to define the waist.",
+    "material_ar": "كتان وقطن", "material_en": "Linen-cotton blend",
+    "fit_ar": "قميص طويل", "fit_en": "Long shirt cut",
+    "care_ar": "غسيل لطيف بماء بارد", "care_en": "Gentle cold wash",
+    "price": 1350, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": true,
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      { "key": "ivory", "color_ar": "أبيض عاجي", "color_en": "Ivory", "color_hex": "#EEEAE2", "tint": "#E9E3D8" },
+      { "key": "sky", "color_ar": "أزرق سماوي", "color_en": "Sky Blue", "color_hex": "#9FB6CC", "tint": "#9DB2C8" }
+    ],
+    "sold_out": ["sky:XS", "sky:L"]
+  },
+  {
+    "slug": "tailored-cream-blazer", "kind": "blazer", "category": "blazers",
+    "name_ar": "بليزر كريمي مفصّل", "name_en": "Tailored Cream Blazer",
+    "subtitle_ar": "خياطة دقيقة · قصّة كلاسيكية", "subtitle_en": "Precise tailoring · Classic cut",
+    "description_ar": "بليزر مفصّل بياقة كلاسيكية وزر واحد، يضيف لمسة أنيقة لأي فستان أو بنطال.",
+    "description_en": "A tailored single-button blazer with classic lapels that adds polish to any dress or trousers.",
+    "material_ar": "كريب ممزوج بالفسكوز", "material_en": "Viscose-blend crepe",
+    "fit_ar": "مفصّلة عادية", "fit_en": "Regular tailored",
+    "care_ar": "تنظيف جاف", "care_en": "Dry clean",
+    "price": 1850, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": true,
+    "sizes": ["S", "M", "L"],
+    "colors": [
+      { "key": "cream", "color_ar": "كريمي", "color_en": "Cream", "color_hex": "#EFE6D2", "tint": null },
+      { "key": "camel", "color_ar": "جملي", "color_en": "Camel", "color_hex": "#B08A5E", "tint": "#B48C60" },
+      { "key": "black", "color_ar": "أسود", "color_en": "Black", "color_hex": "#1E1B1C", "tint": "#2B2728" }
+    ],
+    "sold_out": ["camel:S"]
+  },
+  {
+    "slug": "oversized-linen-blazer", "kind": "blazer", "category": "blazers", "flip": true,
+    "name_ar": "بليزر كتان واسع", "name_en": "Oversized Linen Blazer",
+    "subtitle_ar": "قصّة واسعة · كتان طبيعي", "subtitle_en": "Relaxed fit · Natural linen",
+    "description_ar": "بليزر بقصّة واسعة عصرية من الكتان الطبيعي، خفيف ومناسب للطبقات في كل المواسم.",
+    "description_en": "A modern oversized blazer in natural linen, light enough for layering in every season.",
+    "material_ar": "كتان طبيعي", "material_en": "Natural linen",
+    "fit_ar": "واسعة", "fit_en": "Oversized",
+    "care_ar": "غسيل لطيف بماء بارد", "care_en": "Gentle cold wash",
+    "price": 1690, "compare_at_price": null, "badge": "new", "is_available": true, "track_inventory": false,
+    "sizes": ["M", "L", "XL"],
+    "colors": [
+      { "key": "taupe", "color_ar": "رمادي بني", "color_en": "Taupe", "color_hex": "#8C7B6E", "tint": "#8F7E70" },
+      { "key": "powder", "color_ar": "أزرق بودري", "color_en": "Powder Blue", "color_hex": "#A9B8C8", "tint": "#A7B6C6" },
+      { "key": "sage", "color_ar": "أخضر مريمي", "color_en": "Sage", "color_hex": "#A8A58A", "tint": "#A6A387" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "rose-silk-abaya", "kind": "abaya", "category": "abayas",
+    "name_ar": "عباية حرير وردي", "name_en": "Rose Silk Abaya",
+    "subtitle_ar": "حرير ناعم · انسدال راقٍ", "subtitle_en": "Soft silk · Graceful drape",
+    "description_ar": "عباية مفتوحة من الحرير الناعم بانسدال خفيف وأطراف منسابة، تناسب الإطلالات اليومية والمناسبات.",
+    "description_en": "An open-front abaya in soft silk with a light drape and flowing panels, for everyday looks and occasions.",
+    "material_ar": "حرير صناعي فاخر", "material_en": "Premium silk-touch",
+    "fit_ar": "مفتوحة منسدلة", "fit_en": "Open & draped",
+    "care_ar": "غسيل يدوي", "care_en": "Hand wash",
+    "price": 2450, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": true,
+    "sizes": ["M", "L", "XL"],
+    "colors": [
+      { "key": "rose", "color_ar": "وردي", "color_en": "Rose", "color_hex": "#B97F78", "tint": null },
+      { "key": "mocha", "color_ar": "موكا", "color_en": "Mocha", "color_hex": "#6E4E43", "tint": "#74533F" },
+      { "key": "champagne", "color_ar": "شامبانيا", "color_en": "Champagne", "color_hex": "#D8C3A0", "tint": "#D4BE98" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "classic-black-abaya", "kind": "abaya", "category": "abayas", "flip": true,
+    "name_ar": "عباية سوداء كلاسيكية", "name_en": "Classic Black Abaya",
+    "subtitle_ar": "قطعة خالدة · كريب ياباني", "subtitle_en": "Timeless piece · Japanese crepe",
+    "description_ar": "العباية السوداء الكلاسيكية بخامة الكريب الياباني غير القابلة للتجعد، بقصّة مستقيمة أنيقة.",
+    "description_en": "The classic black abaya in wrinkle-resistant Japanese crepe with an elegant straight cut.",
+    "material_ar": "كريب ياباني", "material_en": "Japanese crepe",
+    "fit_ar": "مستقيمة", "fit_en": "Straight",
+    "care_ar": "غسيل لطيف", "care_en": "Gentle wash",
+    "price": 1950, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": false,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "key": "black", "color_ar": "أسود", "color_en": "Black", "color_hex": "#1E1B1C", "tint": "#2A2627" },
+      { "key": "charcoal", "color_ar": "فحمي", "color_en": "Charcoal", "color_hex": "#3A3A3C", "tint": "#45444A" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "kimono-open-abaya", "kind": "abaya", "category": "abayas",
+    "name_ar": "عباية كيمونو مفتوحة", "name_en": "Kimono Open Abaya",
+    "subtitle_ar": "طبقة خفيفة · أكمام واسعة", "subtitle_en": "Light layer · Wide sleeves",
+    "description_ar": "عباية بتصميم الكيمونو وأكمام واسعة، خفيفة لتنسيقها فوق الفساتين والقطع الأساسية.",
+    "description_en": "A kimono-style abaya with wide sleeves, light enough to layer over dresses and basics.",
+    "material_ar": "شيفون مبطّن", "material_en": "Lined chiffon",
+    "fit_ar": "واسعة", "fit_en": "Loose",
+    "care_ar": "غسيل يدوي", "care_en": "Hand wash",
+    "price": 1650, "compare_at_price": null, "badge": "new", "is_available": true, "track_inventory": false,
+    "sizes": ["S", "M", "L"],
+    "colors": [
+      { "key": "lilac", "color_ar": "ليلكي", "color_en": "Lilac", "color_hex": "#A693B5", "tint": "#A390B3" },
+      { "key": "sand", "color_ar": "بيج رملي", "color_en": "Sand", "color_hex": "#CDB89A", "tint": "#CBB596" },
+      { "key": "burgundy", "color_ar": "عنابي", "color_en": "Burgundy", "color_hex": "#5A1E33", "tint": "#6A2438" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "velvet-evening-abaya", "kind": "abaya", "category": "abayas", "flip": true,
+    "name_ar": "عباية مخمل للسهرات", "name_en": "Velvet Evening Abaya",
+    "subtitle_ar": "إصدار محدود · مخمل فاخر", "subtitle_en": "Limited edition · Luxe velvet",
+    "description_ar": "عباية من المخمل الفاخر بلون عميق ولمعة هادئة، إصدار محدود لموسم الشتاء والمناسبات.",
+    "description_en": "A luxe velvet abaya in deep tones with a soft sheen, a limited edition for winter and occasions.",
+    "material_ar": "مخمل ناعم", "material_en": "Soft velvet",
+    "fit_ar": "مستقيمة منسدلة", "fit_en": "Straight & draped",
+    "care_ar": "تنظيف جاف", "care_en": "Dry clean",
+    "price": 2950, "compare_at_price": 3400, "badge": "sale", "is_available": false, "track_inventory": true,
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "key": "midnight", "color_ar": "كحلي ليلي", "color_en": "Midnight", "color_hex": "#1E2440", "tint": "#252C4E" },
+      { "key": "emerald", "color_ar": "زمردي", "color_en": "Emerald", "color_hex": "#1F4A3D", "tint": "#25574A" }
+    ],
+    "sold_out": []
+  },
+  {
+    "slug": "embossed-leather-handbag", "kind": "bag", "category": "bags",
+    "name_ar": "حقيبة يد جلد منقوش", "name_en": "Embossed Leather Handbag",
+    "subtitle_ar": "جلد طبيعي · نقش ناعم", "subtitle_en": "Genuine leather · Soft emboss",
+    "description_ar": "حقيبة يد من الجلد الطبيعي بنقش ناعم ومقبضين مع حزام كتف قابل للفك.",
+    "description_en": "A genuine leather handbag with a soft embossed finish, twin handles and a detachable shoulder strap.",
+    "material_ar": "جلد طبيعي", "material_en": "Genuine leather",
+    "fit_ar": "متوسطة الحجم", "fit_en": "Medium size",
+    "care_ar": "تمسح بقطعة جافة", "care_en": "Wipe with a dry cloth",
+    "price": 1390, "compare_at_price": null, "badge": "new", "is_available": true, "track_inventory": true,
+    "sizes": ["One Size"],
+    "colors": [
+      { "key": "wine", "color_ar": "نبيذي", "color_en": "Wine", "color_hex": "#5B2236", "tint": null },
+      { "key": "black", "color_ar": "أسود", "color_en": "Black", "color_hex": "#1E1B1C", "tint": "#2A2627" },
+      { "key": "tan", "color_ar": "عسلي", "color_en": "Tan", "color_hex": "#A87046", "tint": "#A86F45" }
+    ],
+    "sold_out": ["tan:One Size"]
+  },
+  {
+    "slug": "structured-mini-tote", "kind": "bag", "category": "bags", "flip": true,
+    "name_ar": "حقيبة توت صغيرة", "name_en": "Structured Mini Tote",
+    "subtitle_ar": "تصميم مهيكل · خفيفة", "subtitle_en": "Structured design · Lightweight",
+    "description_ar": "حقيبة توت صغيرة بتصميم مهيكل وألوان ناعمة، تتسع لأساسياتك اليومية.",
+    "description_en": "A small structured tote in soft tones that fits your daily essentials.",
+    "material_ar": "جلد صناعي فاخر", "material_en": "Premium vegan leather",
+    "fit_ar": "صغيرة", "fit_en": "Small",
+    "care_ar": "تمسح بقطعة جافة", "care_en": "Wipe with a dry cloth",
+    "price": 990, "compare_at_price": null, "badge": null, "is_available": true, "track_inventory": false,
+    "sizes": ["One Size"],
+    "colors": [
+      { "key": "ivory", "color_ar": "عاجي", "color_en": "Ivory", "color_hex": "#E9E1D3", "tint": "#E6DDCE" },
+      { "key": "blush", "color_ar": "وردي فاتح", "color_en": "Blush", "color_hex": "#D9AFAF", "tint": "#D5A9A9" }
+    ],
+    "sold_out": []
+  }
+]
