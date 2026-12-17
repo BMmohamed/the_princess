@@ -20,3 +20,14 @@ export async function setOrderStatus(orderId: string, status: string): Promise<S
   revalidatePath("/admin/orders");
   return { ok: true };
 }
+
+export type CleanupResult = { ok: true; count: number } | { ok: false; error: string };
+
+/** Cancels pending (awaiting WhatsApp) orders older than 24 hours. The function checks is_admin(). */
+export async function cleanupStaleOrders(): Promise<CleanupResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cleanup_stale_pending_orders", { p_older_than_hours: 24 });
+  if (error) return { ok: false, error: error.message === "forbidden" ? "forbidden" : "unknown" };
+  revalidatePath("/admin/orders");
+  return { ok: true, count: Number(data ?? 0) };
+}

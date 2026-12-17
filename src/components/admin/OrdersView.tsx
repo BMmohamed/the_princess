@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, CheckCircle2, ChevronLeft, ClipboardCopy, Loader2, PackageCheck, Search, ShieldCheck, ShieldX } from "lucide-react";
+import { Check, CheckCircle2, ChevronLeft, ClipboardCopy, Clock, Link2, Loader2, PackageCheck, Search, ShieldCheck, ShieldX, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { Locale } from "@/lib/i18n/config";
-import { setOrderStatus } from "@/app/admin/(panel)/orders/actions";
+import { cleanupStaleOrders, setOrderStatus } from "@/app/admin/(panel)/orders/actions";
 import { formatPrice } from "@/lib/catalog";
 
 type Status = "pending" | "confirmed" | "shipped" | "completed" | "cancelled";
@@ -31,6 +31,7 @@ export type AdminOrder = AdminOrderRow & {
   delivery_fee: number | string;
   whatsapp_message: string;
   inventory_deducted: boolean;
+  replaces_order_code: string | null;
   order_items: {
     id: string;
     name_ar: string;
@@ -42,7 +43,7 @@ export type AdminOrder = AdminOrderRow & {
     quantity: number;
     line_total: number | string;
   }[];
-  order_status_events: { id: number; from_status: Status | null; to_status: Status; created_at: string }[];
+  order_status_events: { id: number; from_status: Status | null; to_status: Status; reason: string | null; created_at: string }[];
 };
 
 const NEXT: Record<Status, Exclude<Status, "pending">[]> = {
@@ -69,9 +70,55 @@ function date(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-u-nu-latn" : "en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 }
 
-function StatusPill({ status }: { status: Status }) {
+const STALE_MS = 24 * 60 * 60 * 1000;
+const isStale = (o: { status: Status; created_at: string }) => o.status === "pending" && Date.now() - new Date(o.created_at).getTime() > STALE_MS;
+
+function StatusPill({ status, stale }: { status: Status; stale?: boolean }) {
   const { t } = useI18n();
-  return <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_STYLE[status]}`}>{t.admin.status[status]}</span>;
+  return (
+    <span className="inline-flex flex-wrap items-center justify-end gap-1">
+      {stale && (
+        <span className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+          <Clock className="size-3" aria-hidden />
+          {t.admin.stale}
+        </span>
+      )}
+      <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_STYLE[status]}`}>{t.admin.status[status]}</span>
+    </span>
+  );
+}
+
+function CleanupButton({ count }: { count: number }) {
+  const { t } = useI18n();
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [result, setResult] = useState<string | null>(null);
+  if (count === 0 && !result) return null;
+  const run = () => {
+    if (!window.confirm(t.admin.cleanupConfirm.replace("{n}", String(count)))) return;
+    startTransition(async () => {
+      const res = await cleanupStaleOrders();
+      setResult(res.ok ? t.admin.cleanupDone.replace("{n}", String(res.count)) : (t.admin.errors[res.error as keyof typeof t.admin.errors] ?? t.admin.errors.unknown));
+      router.refresh();
+    });
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {count > 0 && (
+        <button
+          type="button"
+          onClick={run}
+          disabled={pending}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
+        >
+          {pending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4 text-gold" />}
+          {t.admin.cleanupStale}
+          <span className="rounded-full bg-muted px-2 text-xs">{count}</span>
+        </button>
+      )}
+      {result && <span className="text-xs text-ink-soft">{result}</span>}
+    </div>
+  );
 }
 
 export function OrdersView({
@@ -79,11 +126,13 @@ export function OrdersView({
   selected,
   q,
   status,
+  staleCount,
 }: {
   orders: AdminOrderRow[];
   selected: AdminOrder | null;
   q: string;
   status: string;
+  staleCount: number;
 }) {
   const { t, locale } = useI18n();
   const router = useRouter();
@@ -102,7 +151,10 @@ export function OrdersView({
 
   return (
     <main className="container-page py-6 lg:py-8">
-      <h1 className="font-display text-3xl font-bold text-ink">{t.admin.orders}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-3xl font-bold text-ink">{t.admin.orders}</h1>
+        <CleanupButton count={staleCount} />
+      </div>
 
       <form
         className="mt-4 flex gap-2"
@@ -158,7 +210,7 @@ export function OrdersView({
                       <span className="font-bold tracking-wide text-primary" dir="ltr">
                         {o.order_code}
                       </span>
-                      <StatusPill status={o.status} />
+                      <StatusPill status={o.status} stale={isStale(o)} />
                     </div>
                     <div className="mt-1.5 flex items-center justify-between gap-2 text-sm">
                       <span className="truncate text-ink">{o.customer_name}</span>
@@ -243,9 +295,19 @@ function OrderDetail({ order, backHref }: { order: AdminOrder; backHref: string 
             <p className="mt-1 text-xs text-ink-soft">
               {t.admin.created}: {date(order.created_at, locale)}
             </p>
+            {order.replaces_order_code && (
+              <Link
+                href={`/admin/orders?q=${encodeURIComponent(order.replaces_order_code)}`}
+                className="mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-full bg-rose px-3 text-xs font-semibold text-primary hover:bg-gold-soft/50"
+              >
+                <Link2 className="size-3.5" aria-hidden />
+                {t.admin.replaces}
+                <span dir="ltr" className="font-bold">#{order.replaces_order_code}</span>
+              </Link>
+            )}
           </div>
           <div className="flex flex-col items-end gap-1.5">
-            <StatusPill status={order.status} />
+            <StatusPill status={order.status} stale={isStale(order)} />
             <span className="inline-flex items-center gap-1 text-[11px] text-ink-soft">
               <PackageCheck className="size-3.5" />
               {order.inventory_deducted ? t.admin.inventoryDeducted : t.admin.inventoryNotDeducted}
@@ -395,6 +457,9 @@ function OrderDetail({ order, backHref }: { order: AdminOrder; backHref: string 
                 <span className="text-ink">
                   {e.from_status ? `${t.admin.status[e.from_status]} ${locale === "ar" ? "←" : "→"} ` : ""}
                   {t.admin.status[e.to_status]}
+                  {e.reason && e.reason in t.admin.reasons && (
+                    <span className="ms-2 text-xs text-ink-soft">· {t.admin.reasons[e.reason as keyof typeof t.admin.reasons]}</span>
+                  )}
                 </span>
                 <span className="text-xs text-ink-soft">{date(e.created_at, locale)}</span>
               </li>

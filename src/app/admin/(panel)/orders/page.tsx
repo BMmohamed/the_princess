@@ -30,7 +30,11 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
   }
   if ((STATUSES as readonly string[]).includes(status)) query = query.eq("status", status);
 
-  const { data: list } = await query;
+  const staleBefore = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const [{ data: list }, { count: staleCount }] = await Promise.all([
+    query,
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("status", "pending").lt("created_at", staleBefore),
+  ]);
   const orders = list ?? [];
 
   const selectedId = id || (term && orders.length === 1 ? orders[0].id : "");
@@ -39,12 +43,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     const { data } = await supabase
       .from("orders")
       .select(
-        "id, order_code, status, customer_name, customer_phone, customer_address, customer_note, locale, currency_code, currency_symbol, subtotal, delivery_fee, total, whatsapp_message, inventory_deducted, created_at, order_items(id, name_ar, name_en, color_ar, color_en, size, unit_price, quantity, line_total), order_status_events(id, from_status, to_status, created_at)",
+        "id, order_code, status, customer_name, customer_phone, customer_address, customer_note, locale, currency_code, currency_symbol, subtotal, delivery_fee, total, whatsapp_message, inventory_deducted, replaces_order_code, created_at, order_items(id, name_ar, name_en, color_ar, color_en, size, unit_price, quantity, line_total), order_status_events(id, from_status, to_status, reason, created_at)",
       )
       .eq("id", selectedId)
       .maybeSingle();
     selected = (data as unknown as AdminOrder) ?? null;
   }
 
-  return <OrdersView orders={orders} selected={selected} q={q} status={status} />;
+  return <OrdersView orders={orders} selected={selected} q={q} status={status} staleCount={staleCount ?? 0} />;
 }

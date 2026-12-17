@@ -195,3 +195,9 @@ Format prices with `formatPrice()` (store symbol + position). The DB's `format_m
   Vercel URL, then localhost); dynamic OG/Twitter metadata on `/` and `/products/[slug]`; `icon.svg` + `apple-icon.png`;
   `robots.ts`, `sitemap.ts`; `/admin` is noindex; loading skeletons (`Skeletons.tsx`), `not-found`, `error`, `global-error`
   (`StatusPage.tsx`, strings in `t.states`).
+- **Pending-order self-service** (done): migration `20261218090000_customer_self_service.sql` adds `orders.customer_token`
+  (uuid, returned only to the buyer), `orders.replaces_order_code` (edited order → cancelled draft) and
+  `order_status_events.reason`. `create_order(..., p_replaces_order_code)` adds the "replaces invoice" line to the official
+  message. `cancel_pending_order(code, token)` (anon) backs `POST /api/orders/cancel`; `cleanup_stale_pending_orders(hours)`
+  (admin) cancels `pending` orders older than 24h. Storefront: `src/stores/draft.ts` keeps the latest draft 24h,
+  `useDraftActions` (edit/cancel), `DraftBar`. Admin shows `pending` as "Awaiting WhatsApp", stale tags and cleanup.

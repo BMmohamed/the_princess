@@ -1,6 +1,7 @@
 "use client";
 
 import { BagBar } from "./BagBar";
+import { DraftBar } from "./DraftBar";
 import { CartSheet } from "./CartSheet";
 import { FavoritesDrawer } from "./FavoritesDrawer";
 import { QuickAddModal } from "./QuickAddModal";
@@ -11,6 +12,7 @@ export function StoreOverlays() {
   return (
     <>
       <BagBar />
+      <DraftBar />
       <CartSheet />
       <FavoritesDrawer />
       <QuickAddModal />

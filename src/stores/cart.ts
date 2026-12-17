@@ -16,6 +16,7 @@ type CartState = {
   setQuantity: (variantId: string, quantity: number) => void;
   remove: (variantId: string) => void;
   clear: () => void;
+  replaceAll: (lines: CartLine[]) => void;
 };
 
 export const useCart = create<CartState>()(
@@ -41,6 +42,7 @@ export const useCart = create<CartState>()(
         })),
       remove: (variantId) => set((s) => ({ lines: s.lines.filter((l) => l.variantId !== variantId) })),
       clear: () => set({ lines: [] }),
+      replaceAll: (lines) => set({ lines: lines.map((l) => ({ ...l })) }),
     }),
     {
       name: "amira_cart",
