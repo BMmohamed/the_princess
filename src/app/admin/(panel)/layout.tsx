@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 
-export const metadata: Metadata = { title: "Admin · Al-Amira", robots: { index: false } };
+export const metadata: Metadata = { title: "Admin · Al-Amira", robots: { index: false, follow: false } };
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();

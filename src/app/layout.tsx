@@ -4,8 +4,9 @@ import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { StoreOverlays } from "@/components/store/StoreOverlays";
 import { CatalogProvider } from "@/lib/catalog/CatalogProvider";
 import { getCatalog } from "@/lib/catalog/server";
-import { getDictionary, localeDirection } from "@/lib/i18n";
+import { getDictionary, localeDirection, localized } from "@/lib/i18n";
 import { getServerLocale } from "@/lib/i18n/server";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Arabic display
@@ -41,8 +42,16 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = getDictionary(await getServerLocale());
-  return { title: t.meta.title, description: t.meta.description };
+  const [locale, { settings }] = await Promise.all([getServerLocale(), getCatalog()]);
+  const t = getDictionary(locale);
+  const storeName = localized(settings, "store_name", locale) || t.brand.name;
+  return {
+    metadataBase: siteUrl(),
+    title: { default: t.meta.title, template: `%s | ${storeName}` },
+    description: t.meta.description,
+    applicationName: storeName,
+    openGraph: { siteName: storeName, type: "website", locale: locale === "ar" ? "ar_AR" : "en_US" },
+  };
 }
 
 export const viewport: Viewport = {

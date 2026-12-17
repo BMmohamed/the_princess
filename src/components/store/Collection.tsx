@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { useCatalog } from "@/lib/catalog/CatalogProvider";
+import { RotateCcw } from "lucide-react";
 import { useSearch } from "@/stores/search";
 import { ProductCard } from "./ProductCard";
 
@@ -13,6 +14,7 @@ export function Collection() {
   const { products, categories, categoryName } = useCatalog();
   const [cat, setCat] = useState<string>("all");
   const query = useSearch((s) => s.query.trim().toLowerCase());
+  const setQuery = useSearch((s) => s.setQuery);
 
   const list = useMemo(
     () =>
@@ -74,7 +76,22 @@ export function Collection() {
           ))}
         </div>
       ) : (
-        <p className="mt-10 rounded-3xl border border-dashed border-border py-14 text-center text-ink-soft">{t.home.noResults}</p>
+        <div className="mt-10 flex flex-col items-center gap-5 rounded-3xl border border-dashed border-border px-6 py-14 text-center">
+          <p className="text-ink-soft">{t.home.noResults}</p>
+          {(cat !== "all" || query) && (
+            <button
+              type="button"
+              onClick={() => {
+                setCat("all");
+                setQuery("");
+              }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <RotateCcw className="size-4" aria-hidden />
+              {t.home.resetFilters}
+            </button>
+          )}
+        </div>
       )}
     </section>
   );

@@ -34,6 +34,7 @@ const en: Dictionary = {
     newArrivals: "New arrivals",
     sizesLabel: "Sizes",
     noResults: "No pieces match your search.",
+    resetFilters: "Reset filters",
     giftTag: "Boutique gift wrapping",
     giftTitle: "Curated fabrics, a refined gifting experience",
     giftText: "Every piece arrives scented and wrapped in an elegant box, ready to gift or wear, with flexible exchanges.",
@@ -45,6 +46,15 @@ const en: Dictionary = {
     consultTitle: "Message us to find your size",
     consultText: "The Al-Amira team is ready to help you choose your size and style your looks on WhatsApp.",
     consultCta: "Chat on WhatsApp",
+  },
+  states: {
+    notFoundCode: "404",
+    notFoundTitle: "Page not found",
+    notFoundText: "This piece may have moved or is no longer available. Browse the collection to find something you love.",
+    errorTitle: "Something went wrong",
+    errorText: "Sorry, we couldn't load this page. Please try again in a moment.",
+    retry: "Try again",
+    backToStore: "Back to Store",
   },
   categories: {
     all: "All",
