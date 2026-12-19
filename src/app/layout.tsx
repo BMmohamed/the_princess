@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Amiri, Cormorant_Garamond, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { StoreOverlays } from "@/components/store/StoreOverlays";
@@ -77,6 +78,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <StoreOverlays />
           </CatalogProvider>
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );
